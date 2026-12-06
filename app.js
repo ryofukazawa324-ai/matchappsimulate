@@ -212,43 +212,45 @@ function partyCardPage(){
  const field=(id,label,type)=>'<div class="party-field"><label for="pc_'+id+'">'+label+'</label>'+(type==='textarea'?'<textarea id="pc_'+id+'" data-party="'+id+'" rows="2">'+escapeHtml(partyCardData[id]||'')+'</textarea>':'<input id="pc_'+id+'" data-party="'+id+'" value="'+escapeAttr(partyCardData[id]||'')+'" placeholder="'+label+'を入力">')+'</div>';
  const checks=[['alcohol','お酒',['飲む','少し','飲まない']],['tobacco','たばこ',['吸う','電子タバコのみ','吸わない']],['cooking','料理',['する','ときどき','しない']],['holiday','休日',['土日','平日','シフト制']],['contact','連絡頻度',['こまめに取る','必要な時だけ']],['marriage','結婚',['3年以内','1年以内','縁があれば']],['history','結婚歴',['あり','なし']],['children','子供',['あり','なし']],['date','デートで行くなら？',['動物園','水族館']],['trip','旅行に行くなら？',['温泉','テーマパーク']],['meal','食べるなら？',['和食','洋食','イタリアン']],['birthday','誕生日祝いは？',['お洒落な店','家で手料理']],['animal','好きな動物は？',['犬','猫']]];
  const checkHtml=checks.map(([id,label,opts])=>'<div class="party-check"><b>'+label+'</b><div>'+opts.map(v=>'<label><input type="radio" name="pc_'+id+'" data-party-check="'+id+'" value="'+v+'" '+((partyCardData[id]||'')===v?'checked':'')+'>'+v+'</label>').join('')+'</div></div>').join('');
- return head('PROFILE CARD','街コン・自己紹介カード','項目を入力するとカードに反映されます。入力内容はこの端末に自動保存されます。', '<button class="btn btn-outline" id="partyCardReset">リセット</button>')+
- '<section class="section-card"><div class="party-toolbar"><span class="section-note">入力内容は端末内に保存されます</span><button class="btn btn-primary" id="partyCardExport">画像として保存</button></div><div class="party-layout"><div class="party-editor"><h3 class="section-title">基本プロフィール</h3>'+partyFields.map(x=>field(...x)).join('')+'<h3 class="section-title">ライフスタイル・好み</h3>'+checkHtml+'</div><div class="party-preview-wrap"><h3 class="section-title">カードプレビュー</h3><div id="partyCardPreview" class="party-card-preview"><div class="pc-head"><strong>自己紹介カード ♡</strong><span>お互いのコトを伝え合おう♪</span></div><div class="pc-name"><b>名前</b><span data-preview="name">'+escapeHtml(partyCardData.name||'')+'</span><b>年齢</b><span data-preview="age">'+escapeHtml(partyCardData.age||'')+'</span></div><div class="pc-grid">'+[['height','身長'],['income','年収・貯金・資産'],['area','住まい'],['birthplace','出身地'],['job','職業'],['siblings','兄弟姉妹']].map(([id,l])=>'<div><b>'+l+'</b><span data-preview="'+id+'">'+escapeHtml(partyCardData[id]||'')+'</span></div>').join('')+'</div><div class="pc-grid pc-three">'+[['type','好きな異性のタイプ'],['personality','自分の性格'],['hobbies','休日の過ごし方・趣味']].map(([id,l])=>'<div><b>'+l+'</b><span data-preview="'+id+'">'+escapeHtml(partyCardData[id]||'')+'</span></div>').join('')+'</div><div class="pc-bottom"><div>'+checks.slice(0,8).map(([id,l])=>'<p><b>'+l+'</b> <span data-preview="'+id+'">'+escapeHtml(partyCardData[id]||'未選択')+'</span></p>').join('')+'</div><div><b>好きな食べ物</b><p data-preview="food">'+escapeHtml(partyCardData.food||'')+'</p><hr>'+checks.slice(8).map(([id,l])=>'<p><b>'+l+'</b> <span data-preview="'+id+'">'+escapeHtml(partyCardData[id]||'未選択')+'</span></p>').join('')+'</div></div><div class="pc-foot">お互いのことを知るきっかけにしましょう！</div></div></div></div></section>';
+ const preview=(id,label)=>'<div class="party-template-cell"><b>'+label+'</b><span data-preview="'+id+'">'+escapeHtml(partyCardData[id]||'')+'</span></div>';
+ const choicePreview=([id,label,opts])=>'<div class="party-template-choice"><b>'+label+'</b><span data-preview="'+id+'">'+escapeHtml(partyCardData[id]||'未選択')+'</span></div>';
+ return head('PROFILE CARD','街コン・自己紹介カード','入力内容が青い自己紹介カードに反映されます。入力内容はこの端末に自動保存されます。','<button class="btn btn-outline" id="partyCardReset">リセット</button>')+
+ '<section class="section-card"><div class="party-toolbar"><span class="section-note">入力内容は端末内に保存されます</span><button class="btn btn-primary" id="partyCardExport">画像として保存</button></div><div class="party-layout"><div class="party-editor"><h3 class="section-title">基本プロフィール</h3>'+partyFields.map(x=>field(...x)).join('')+'<h3 class="section-title">ライフスタイル・好み</h3>'+checkHtml+'</div><div class="party-preview-wrap"><h3 class="section-title">カードプレビュー</h3><div id="partyCardPreview" class="party-card-preview party-template"><div class="party-template-header"><strong>自己紹介カード ♡</strong><span>お互いのコトを伝え合おう♪</span></div><div class="party-template-top"><div class="party-template-number"><b>番号</b><span data-preview="number">'+escapeHtml(partyCardData.number||'')+'</span></div><div class="party-template-name"><div><b>名前（ふりがな）</b><span data-preview="name">'+escapeHtml(partyCardData.name||'')+'</span></div><div><b>年齢</b><span data-preview="age">'+escapeHtml(partyCardData.age||'')+'</span> 歳</div></div></div><div class="party-template-basics">'+[['height','身長'],['area','住まい'],['birthplace','出身地'],['job','職業'],['income','年収・貯金'],['siblings','兄弟姉妹']].map(([id,l])=>preview(id,l)).join('')+'</div><div class="party-template-details">'+[['type','好きな異性のタイプ'],['personality','自分の性格'],['hobbies','休日の過ごし方・趣味']].map(([id,l])=>preview(id,l)).join('')+'</div><div class="party-template-lower"><div class="party-template-list">'+checks.slice(0,8).map(choicePreview).join('')+'</div><div class="party-template-right">'+preview('food','好きな食べ物')+'<div class="party-template-list">'+checks.slice(8).map(choicePreview).join('')+'</div><div class="party-template-match">♥ 相性度診断 ♥　当てはまった数でCHECK♪<br>5個…100%、4個…80%、3個…60%、2個…40%、1個…20%</div></div></div></div></div></div></section>';
 }
 function updatePartyCard(key,value){partyCardData[key]=value;try{localStorage.setItem('matchlab_party_card',JSON.stringify(partyCardData));}catch(e){}const p=document.querySelector('[data-preview="'+key+'"]');if(p)p.textContent=value||((['alcohol','tobacco','cooking','holiday','contact','marriage','history','children','date','trip','meal','birthday','animal'].includes(key))?'未選択':'');}
 async function exportPartyCard(){
- const canvas=document.createElement('canvas'),scale=2,w=1600,h=1100;
- canvas.width=w*scale;canvas.height=h*scale;
+ const scale=2,w=1300,h=1085,canvas=document.createElement('canvas');canvas.width=w*scale;canvas.height=h*scale;
  const ctx=canvas.getContext('2d');ctx.scale(scale,scale);
- ctx.fillStyle='#f2fbff';ctx.fillRect(0,0,w,h);
- ctx.fillStyle='#075b94';ctx.fillRect(0,0,w,112);
- ctx.fillStyle='#fff';ctx.font='bold 44px "Noto Sans JP",sans-serif';ctx.fillText('自己紹介カード ♡',42,70);
- ctx.font='22px "Noto Sans JP",sans-serif';ctx.fillText('お互いのコトを伝え合おう♪',490,68);
+ const round=(x,y,bw,bh,r,fill,stroke)=>{ctx.beginPath();ctx.roundRect(x,y,bw,bh,r);ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=3;ctx.stroke();}};
+ ctx.fillStyle='#c9efff';ctx.fillRect(0,0,w,h);ctx.strokeStyle='#a6dff5';ctx.lineWidth=2;for(let x=-h;x<w;x+=18){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+h,h);ctx.stroke();}
+ round(24,22,1252,1040,38,'#075b94');round(43,42,1214,1000,25,'#f5fcff');
+ ctx.fillStyle='#075b94';ctx.fillRect(44,43,1212,105);
+ ctx.fillStyle='#fff';ctx.font='bold 43px "Noto Sans JP",sans-serif';ctx.fillText('自己紹介カード ♡',75,108);
+ ctx.font='22px "Noto Sans JP",sans-serif';ctx.fillText('お互いのコトを伝え合おう♪',480,105);
  const val=k=>String(partyCardData[k]||'');
- const box=(x,y,bw,bh)=>{ctx.fillStyle='#fff';ctx.fillRect(x,y,bw,bh);ctx.strokeStyle='#8eabb9';ctx.lineWidth=2;ctx.strokeRect(x,y,bw,bh);};
- const label=(s,x,y,size=19)=>{ctx.fillStyle='#075b94';ctx.font='bold '+size+'px "Noto Sans JP",sans-serif';ctx.fillText(s,x,y);};
- const wrap=(s,x,y,maxWidth,lineHeight,size=23,maxLines=3)=>{ctx.fillStyle='#202437';ctx.font=size+'px "Noto Sans JP",sans-serif';let lines=[];for(const para of String(s||'').split('\n')){let line='';for(const ch of para){if(ctx.measureText(line+ch).width>maxWidth&&line){lines.push(line);line=ch;}else line+=ch;}lines.push(line);}lines.slice(0,maxLines).forEach((line,i)=>ctx.fillText(line,x,y+i*lineHeight));};
- box(35,132,1530,95);label('名前・ふりがな',55,160,17);wrap(val('name'),55,201,1000,27,26,1);label('年齢',1260,160,17);wrap(val('age'),1260,201,240,27,26,1);
- const basic=[['身長','height'],['年収・貯金・資産','income'],['住まい','area'],['出身地','birthplace'],['職業','job'],['兄弟姉妹','siblings']];
- basic.forEach(([l,k],i)=>{const col=i%3,row=Math.floor(i/3),x=35+col*515,y=242+row*100;box(x,y,500,86);label(l,x+16,y+26,17);wrap(val(k),x+16,y+60,465,25,22,1);});
- const detail=[['好きな異性のタイプ','type'],['自分の性格','personality'],['休日の過ごし方・趣味','hobbies'],['好きな食べ物','food']];
- detail.forEach(([l,k],i)=>{const col=i%2,row=Math.floor(i/2),x=35+col*775,y=452+row*145;box(x,y,760,130);label(l,x+18,y+30,19);wrap(val(k),x+18,y+68,720,29,22,2);});
- const choices=[['お酒','alcohol'],['たばこ','tobacco'],['料理','cooking'],['休日','holiday'],['連絡頻度','contact'],['結婚','marriage'],['結婚歴','history'],['子供','children'],['デート','date'],['旅行','trip'],['食べるなら','meal'],['誕生日祝い','birthday'],['好きな動物','animal']];
- box(35,752,1530,310);
- choices.forEach(([l,k],i)=>{const col=i<7?0:1,row=i<7?i:i-7,x=58+col*755,y=792+row*37;label(l+'：',x,y,17);ctx.fillStyle='#202437';ctx.font='18px "Noto Sans JP",sans-serif';ctx.fillText(val(k)||'未選択',x+135,y);});
+ const box=(x,y,bw,bh)=>round(x,y,bw,bh,13,'#fff','#1681b5');
+ const label=(t,x,y,size=18)=>{ctx.fillStyle='#075b94';ctx.font='bold '+size+'px "Noto Sans JP",sans-serif';ctx.fillText(t,x,y);};
+ const text=(t,x,y,max,size=22)=>{ctx.fillStyle='#202437';ctx.font=size+'px "Noto Sans JP",sans-serif';let line='',yy=y;for(const ch of String(t||'')){if(ctx.measureText(line+ch).width>max&&line){ctx.fillText(line,x,yy);yy+=size*1.3;line=ch;}else line+=ch;}if(line)ctx.fillText(line,x,yy);};
+ const cell=(x,y,bw,bh,l,k)=>{box(x,y,bw,bh);label(l,x+16,y+28,17);text(val(k),x+16,y+bh-18,bw-32,21);};
+ box(62,165,280,125);label('番号',82,197);text(val('number'),82,260,230,30);
+ box(355,165,875,125);label('名前（ふりがな）',378,197);text(val('name'),378,253,610,25);label('年齢',1035,197);text(val('age')+' 歳',1035,253,170,25);
+ const basics=[['身長','height'],['住まい','area'],['出身地','birthplace'],['職業','job'],['年収・貯金','income'],['兄弟姉妹','siblings']];
+ basics.forEach(([l,k],i)=>{const col=i%3,row=Math.floor(i/3);cell(62+col*393,305+row*94,380,82,l,k);});
+ const details=[['好きな異性のタイプ','type'],['自分の性格','personality'],['休日の過ごし方・趣味','hobbies']];
+ details.forEach(([l,k],i)=>{const x=62+i*393;box(x,505,380,112);label(l,x+15,535,17);text(val(k),x+15,575,345,20);});
+ box(62,630,570,405);box(644,630,586,405);
+ const choices=[['alcohol','お酒',['飲む','少し','飲まない']],['tobacco','たばこ',['吸う','電子タバコのみ','吸わない']],['cooking','料理',['する','ときどき','しない']],['holiday','休日',['土日','平日','シフト制']],['contact','連絡頻度',['こまめに取る','必要な時だけ']],['marriage','結婚',['3年以内','1年以内','縁があれば']],['history','結婚歴',['あり','なし']],['children','子供',['あり','なし']],['date','デートで行くなら？',['動物園','水族館']],['trip','旅行に行くなら？',['温泉','テーマパーク']],['meal','食べるなら？',['和食','洋食','イタリアン']],['birthday','誕生日祝いは？',['お洒落な店','家で手料理']],['animal','好きな動物は？',['犬','猫']]];
+ const drawChoice=(item,x,y,maxWidth)=>{const [k,l,opts]=item;label('◆ '+l,x,y,15);const selected=val(k);ctx.font='16px "Noto Sans JP",sans-serif';let xx=x+145;for(const op of opts){const t=op;const tw=ctx.measureText(t).width;if(op===selected){ctx.strokeStyle='#202437';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(xx+tw/2,y-6,tw/2+8,14,0,0,Math.PI*2);ctx.stroke();}ctx.fillStyle='#202437';ctx.fillText(t,xx,y);xx+=tw+20;if(xx>x+maxWidth)break;}};
+ choices.slice(0,8).forEach((v,i)=>drawChoice(v,80,670+i*43,525));
+ box(660,645,554,120);label('好きな食べ物',680,676);text(val('food'),680,715,510,20);
+ choices.slice(8).forEach((v,i)=>drawChoice(v,680,800+i*38,510));
+ ctx.fillStyle='#075b94';ctx.font='bold 17px "Noto Sans JP",sans-serif';ctx.fillText('♥ 相性度診断 ♥　当てはまった数でCHECK♪',680,980);
+ ctx.fillStyle='#202437';ctx.font='16px "Noto Sans JP",sans-serif';ctx.fillText('5個…100%、4個…80%、3個…60%、2個…40%、1個…20%',680,1010);
  const filename='街コン_自己紹介カード.png';
  const openFallback=()=>{const data=canvas.toDataURL('image/png');const win=window.open();if(win){win.document.write('<!doctype html><html lang="ja"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自己紹介カード</title><body style="margin:0;background:#222;display:grid;place-items:center;min-height:100vh"><img src="'+data+'" style="width:100%;height:auto;object-fit:contain"></body></html>');win.document.close();toast('画像を開きました。画像を長押しして「写真に保存」を選んでください');}else{const a=document.createElement('a');a.href=data;a.download=filename;a.click();toast('画像を開けませんでした。ブラウザのポップアップ設定を確認してください');}};
- try{
-  if(document.fonts?.ready)await document.fonts.ready;
-  if(navigator.canShare&&typeof File!=='undefined'){
-   const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-   if(blob){const file=new File([blob],filename,{type:'image/png'});if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'自己紹介カード'});toast('共有メニューから「画像を保存」を選んでください');return;}}
-  }
- }catch(e){if(e.name==='AbortError')return;}
- if(/iPhone|iPad|iPod/.test(navigator.userAgent)){openFallback();return;}
- const a=document.createElement('a');a.download=filename;a.href=canvas.toDataURL('image/png');a.click();toast('自己紹介カードを保存しました');
+ try{if(document.fonts?.ready)await document.fonts.ready;if(navigator.canShare&&typeof File!=='undefined'){const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(blob){const file=new File([blob],filename,{type:'image/png'});if(navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'自己紹介カード'});toast('共有メニューから「画像を保存」を選んでください');return;}}}}catch(e){if(e.name==='AbortError')return;}
+ if(/iPhone|iPad|iPod/.test(navigator.userAgent)){openFallback();return;}const a=document.createElement('a');a.download=filename;a.href=canvas.toDataURL('image/png');a.click();toast('自己紹介カードを保存しました');
 }
-
 function render(){let view={home,interests,talks,mypage,likes,library,profileGuide,conversationGuide,depthGuide,partycard:partyCardPage}[state.page]||home;$('#app').innerHTML=view();$$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===state.page));}
 function openModal(html){$('#modalRoot').innerHTML=`<div class="modal" role="dialog" aria-modal="true">${html}</div>`}
 function closeModal(){$('#modalRoot').innerHTML=''}
