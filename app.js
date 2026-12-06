@@ -275,6 +275,7 @@ document.addEventListener('click',e=>{let t=e.target.closest('button,[data-profi
 $('#openSettings').addEventListener('click',userSettings);
 $('#refreshLatest')?.addEventListener('click',()=>{persistAppState();const url=new URL(window.location.href);url.searchParams.set('refresh',Date.now().toString());window.location.replace(url.toString());});
 document.addEventListener('click',persistAppState);
-document.addEventListener('change',e=>{if(e.target.matches('[data-party]'))updatePartyCard(e.target.dataset.party,e.target.value);if(e.target.matches('[data-party-check]'))updatePartyCard(e.target.dataset.partyCheck,e.target.value);persistAppState();});\ndocument.addEventListener('input',e=>{if(e.target.matches('[data-party]'))updatePartyCard(e.target.dataset.party,e.target.value);});
+document.addEventListener('change',e=>{if(e.target.matches('[data-party]'))updatePartyCard(e.target.dataset.party,e.target.value);if(e.target.matches('[data-party-check]'))updatePartyCard(e.target.dataset.partyCheck,e.target.value);persistAppState();});
+document.addEventListener('input',e=>{if(e.target.matches('[data-party]'))updatePartyCard(e.target.dataset.party,e.target.value);});
 window.addEventListener('pagehide',persistAppState);
 render();
